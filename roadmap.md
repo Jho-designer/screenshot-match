@@ -5,3 +5,5 @@
 - [ ] Editing, copying, exports and validation tests
 - [ ] Verify desktop/mobile and end-to-end analysis
 - [ ] Optional Keyword Planner and competitor research (requires authorized external research service)
+
+- [ ] Fix ANALISAR LINK public-page reading with browser User-Agent and explicit access errors
