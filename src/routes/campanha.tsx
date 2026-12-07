@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {Workspace} from '@/components/campmapy/workspace';
+export const Route=createFileRoute('/campanha')({head:()=>({meta:[{title:'Nova campanha — CampMapy'},{name:'description',content:'Analise sua oferta e edite palavras-chave, títulos, descrições e extensões Google Ads.'},{property:'og:title',content:'CampMapy — Workspace de campanha'},{property:'og:description',content:'Construa e revise seus anúncios com inteligência de campanhas.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Workspace});

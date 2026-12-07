@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {History} from '@/components/campmapy/history';
+export const Route=createFileRoute('/historico')({head:()=>({meta:[{title:'Histórico de análises — CampMapy'},{name:'description',content:'Gerencie e reabra suas campanhas privadas, duplique análises e exporte anúncios.'},{property:'og:title',content:'CampMapy — Histórico de campanhas'},{property:'og:description',content:'Suas ofertas e estratégias, organizadas em um único workspace.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:History});

@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Shared account and campaign state lives in CampProvider under the root shell so campaign views share one authenticated session.
+- AI generation and page inspection use authenticated server functions; browser code never calls the AI gateway directly.
+- Public page fetching is isolated through an external public-page reader; app servers never fetch arbitrary target URLs directly.
+- Campaign assets use a shared validated schema and per-format Google Ads character counting to keep generation, editing and exports consistent.
+- Each campaign is user-owned and protected by row-level access; demo campaigns stay in memory and are never saved as real analyses.

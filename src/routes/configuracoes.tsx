@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {Settings} from '@/components/campmapy/settings';
+export const Route=createFileRoute('/configuracoes')({head:()=>({meta:[{title:'Configurações — CampMapy'},{name:'description',content:'Gerencie sua conta CampMapy e confira o status das integrações de análise.'},{property:'og:title',content:'CampMapy — Configurações do workspace'},{property:'og:description',content:'Conta, idioma e conexões da sua inteligência de campanhas.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Settings});
