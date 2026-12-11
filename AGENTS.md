@@ -35,3 +35,4 @@ use the editor.
 - Public page fetching is isolated through an external public-page reader; app servers never fetch arbitrary target URLs directly.
 - Campaign assets use a shared validated schema and per-format Google Ads character counting to keep generation, editing and exports consistent.
 - Each campaign is user-owned and protected by row-level access; demo campaigns stay in memory and are never saved as real analyses.
+- Account email redirects use the browser origin and a public password-reset page; CampProvider observes recovery events centrally so email links and refreshed recovery sessions work without competing listeners.

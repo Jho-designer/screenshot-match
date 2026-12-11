@@ -8,3 +8,9 @@
 - [ ] Optional Keyword Planner and competitor research (requires authorized external research service)
 
 - [x] Fix ANALISAR LINK public-page reading with browser User-Agent and explicit access errors
+
+## Published-domain account access
+- [ ] Remove Lovable login; retain email/password and Google
+- [ ] Add dedicated public password recovery and confirmation handling
+- [ ] Verify account flows and auth email configuration
+- [ ] Connect/publish custom domain and set Auth URLs (requires project settings)
