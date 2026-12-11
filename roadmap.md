@@ -10,7 +10,9 @@
 - [x] Fix ANALISAR LINK public-page reading with browser User-Agent and explicit access errors
 
 ## Published-domain account access
-- [ ] Remove Lovable login; retain email/password and Google
+- [ ] Restore and preserve every existing login button
 - [ ] Add dedicated public password recovery and confirmation handling
-- [ ] Verify account flows and auth email configuration
-- [ ] Connect/publish custom domain and set Auth URLs (requires project settings)
+- [ ] Verify account code and screens without temporary accounts (real email delivery requires user verification)
+- [ ] Auth/Cloud domain configuration (user will configure; no further tool changes requested)
+
+- [ ] Save final account-flow code for GitHub synchronization
