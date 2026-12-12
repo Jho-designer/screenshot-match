@@ -10,9 +10,9 @@
 - [x] Fix ANALISAR LINK public-page reading with browser User-Agent and explicit access errors
 
 ## Published-domain account access
-- [ ] Restore and preserve every existing login button
-- [ ] Add dedicated public password recovery and confirmation handling
-- [ ] Verify account code and screens without temporary accounts (real email delivery requires user verification)
+- [x] Restore and preserve every existing login button
+- [x] Add dedicated public password recovery and confirmation handling
+- [x] Verify account code and screens without temporary accounts (real email delivery requires user verification)
 - [ ] Auth/Cloud domain configuration (user will configure; no further tool changes requested)
 
-- [ ] Save final account-flow code for GitHub synchronization
+- [x] Save final account-flow code for GitHub synchronization

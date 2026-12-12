@@ -26,9 +26,9 @@ describe('Account form requests without live accounts',()=>{
 
   it('uses the current origin for signup confirmation and does not sign in an unconfirmed signup',async()=>{
     render(<Shell><span/></Shell>);
-    fireEvent.click(screen.getByRole('button',{name:'Criar conta',exact:true}));
+    fireEvent.click(screen.getByRole('button',{name:/^Criar conta$/}));
     fillCredentials();
-    fireEvent.click(screen.getByRole('button',{name:'Criar conta',exact:true}));
+    fireEvent.click(screen.getByRole('button',{name:/^Criar conta$/}));
     await waitFor(()=>expect(mocks.signUp).toHaveBeenCalledWith({email:'example@example.com',password:'Example-password-2026',options:{emailRedirectTo:window.location.origin}}));
     await screen.findByRole('status');
     expect(mocks.setAuthOpen).not.toHaveBeenCalledWith(false);
@@ -37,7 +37,7 @@ describe('Account form requests without live accounts',()=>{
   it('sends email and password to the password sign-in method',async()=>{
     render(<Shell><span/></Shell>);
     fillCredentials();
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button',{name:'Entrar',exact:true}));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button',{name:/^Entrar$/}));
     await waitFor(()=>expect(mocks.signInWithPassword).toHaveBeenCalledWith({email:'example@example.com',password:'Example-password-2026'}));
     await waitFor(()=>expect(mocks.setAuthOpen).toHaveBeenCalledWith(false));
   });
