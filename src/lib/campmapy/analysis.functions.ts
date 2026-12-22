@@ -3,8 +3,8 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import { campaignSchema } from './campaign';
 export const scrapeUrl = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({url:z.string().max(2048)})).handler(async ({data})=>{
-  const {readPublicPage} = await import('./page-reader');
-  return readPublicPage(data.url);
+  const {readPageWithCache} = await import('./page-cache.server');
+  return readPageWithCache(data.url);
 });
 export const generateCampaign = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({content:z.string().min(100).max(45000),language:z.string().max(40),url:z.string().max(2048)})).handler(async ({data})=>{
   const {streamResponse,GatewayError} = await import('@lovable.dev/ai-gateway');

@@ -32,7 +32,7 @@ use the editor.
 ## Application architecture
 - Shared account and campaign state lives in CampProvider under the root shell so campaign views share one authenticated session.
 - AI generation and page inspection use authenticated server functions; browser code never calls the AI gateway directly.
-- Public page fetching is isolated through an external public-page reader; app servers never fetch arbitrary target URLs directly.
+- Public page fetching reads the URL directly on the server (public DNS check, validated redirects, size and time limits), falls back to Jina Reader, and caches results for 24h in `page_cache` (SQL in `docs/sql/`).
 - Campaign assets use a shared validated schema and per-format Google Ads character counting to keep generation, editing and exports consistent.
 - Each campaign is user-owned and protected by row-level access; demo campaigns stay in memory and are never saved as real analyses.
 - Account email redirects use the browser origin and a public password-reset page; CampProvider observes recovery events centrally so email links and refreshed recovery sessions work without competing listeners.
