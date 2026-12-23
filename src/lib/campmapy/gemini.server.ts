@@ -1,4 +1,5 @@
-const MODEL = 'gemini-3.8-flash';
+// Se um modelo estiver sobrecarregado, tenta o próximo da lista.
+const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 // O Gemini aceita só parte do JSON Schema; os limites continuam validados pelo zod.
 const unsupported = new Set(['$schema', 'maxLength', 'minLength', 'pattern']);
 export function toGeminiSchema(node: unknown): unknown {
@@ -13,20 +14,25 @@ export function toGeminiSchema(node: unknown): unknown {
 }
 
 export async function generateWithGemini(apiKey: string, system: string, user: string, schema: unknown, request: typeof fetch = fetch): Promise<unknown> {
- const response = await request(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-  body: JSON.stringify({
-   systemInstruction: { parts: [{ text: system }] },
-   contents: [{ role: 'user', parts: [{ text: user }] }],
-   generationConfig: { responseMimeType: 'application/json', responseJsonSchema: toGeminiSchema(schema) },
-  }),
-  signal: AbortSignal.timeout(120000),
+ const body = JSON.stringify({
+  systemInstruction: { parts: [{ text: system }] },
+  contents: [{ role: 'user', parts: [{ text: user }] }],
+  generationConfig: { responseMimeType: 'application/json', responseJsonSchema: toGeminiSchema(schema) },
  });
+ let response!: Response;
+ for (const model of MODELS) {
+  response = await request(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+   method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body, signal: AbortSignal.timeout(90000),
+  });
+  if (response.ok) break;
+  console.error('Gemini request failed', { model, status: response.status, detail: (await response.text()).slice(0, 500) });
+  if (![404, 429, 500, 503, 504].includes(response.status)) break;
+ }
  if (!response.ok) {
-  console.error('Gemini request failed', { status: response.status, detail: (await response.text()).slice(0, 500) });
   if (response.status === 429) throw new Error('Limite gratuito do Gemini atingido. Aguarde e tente novamente.');
-  throw new Error(`O Gemini recusou a solicitação (HTTP ${response.status}). Verifique a GEMINI_API_KEY. Seu conteúdo foi preservado.`);
+  if (response.status >= 500) throw new Error(`O Gemini está sobrecarregado agora (HTTP ${response.status}). Tente novamente em alguns minutos. Seu conteúdo foi preservado.`);
+  if (response.status === 401 || response.status === 403) throw new Error(`O Gemini recusou a chave (HTTP ${response.status}). Verifique a GEMINI_API_KEY. Seu conteúdo foi preservado.`);
+  throw new Error(`O Gemini recusou a solicitação (HTTP ${response.status}). Seu conteúdo foi preservado.`);
  }
  const data = await response.json() as { candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
  const candidate = data.candidates?.[0];
