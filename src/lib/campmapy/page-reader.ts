@@ -71,7 +71,8 @@ export function htmlToText(html: string, base: string) {
   .replace(/<\/?(p|div|section|article|header|footer|main|li|ul|ol|h[1-6]|br|tr|table)\b[^>]*>/gi, '\n')
   .replace(/<[^>]+>/g, ' ');
  const clean = (t: string) => decode(t).replace(/[^\S\n]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
- return { title: clean(title), description: clean(description), body: clean(body) };
+ const lang = html.match(/<html[^>]*\slang=["']?([a-z]{2,3}(?:-[a-z0-9]{2,4})?)/i)?.[1] ?? '';
+ return { lang, title: clean(title), description: clean(description), body: clean(body) };
 }
 
 async function readText(response: Response, limit: number) {
@@ -106,7 +107,7 @@ async function readDirect(start: string, request: typeof fetch, checkHost: (host
   if (!/text\/(html|plain)|xhtml/i.test(response.headers.get('content-type') ?? '')) throw new Error('Conteúdo não textual.');
   const page = htmlToText(await readText(response, 1_500_000), url);
   if (page.body.length < 300 || blockedPage(page.title) || blockedPage(page.body)) throw new Error('Página protegida ou sem texto suficiente.');
-  const content = `Title: ${page.title}\nURL Source: ${url}\nDescription: ${page.description}\n\n${page.body}`;
+  const content = `Title: ${page.title}\nURL Source: ${url}\nDescription: ${page.description}${page.lang ? `\nPage-Language: ${page.lang}` : ''}\n\n${page.body}`;
   return { content: content.slice(0, 45000), destination: url, source: 'Leitura direta da página pública, sem execução de JavaScript.' };
  }
  throw new Error('Redirecionamentos em excesso.');

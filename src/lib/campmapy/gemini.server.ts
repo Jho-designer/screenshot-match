@@ -14,16 +14,18 @@ export function toGeminiSchema(node: unknown): unknown {
 }
 
 export async function generateWithGemini(apiKey: string, system: string, user: string, schema: unknown, request: typeof fetch = fetch): Promise<unknown> {
- const body = JSON.stringify({
+ const payload = (fast: boolean) => JSON.stringify({
   systemInstruction: { parts: [{ text: system }] },
   contents: [{ role: 'user', parts: [{ text: user }] }],
-  generationConfig: { responseMimeType: 'application/json', responseJsonSchema: toGeminiSchema(schema) },
+  generationConfig: { responseMimeType: 'application/json', responseJsonSchema: toGeminiSchema(schema), ...(fast ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) },
  });
  let response!: Response;
  for (const model of MODELS) {
-  response = await request(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-   method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body, signal: AbortSignal.timeout(90000),
+  const send = (fast: boolean) => request(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+   method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: payload(fast), signal: AbortSignal.timeout(90000),
   });
+  response = await send(true);
+  if (response.status === 400) response = await send(false);
   if (response.ok) break;
   console.error('Gemini request failed', { model, status: response.status, detail: (await response.text()).slice(0, 500) });
   if (![404, 429, 500, 503, 504].includes(response.status)) break;

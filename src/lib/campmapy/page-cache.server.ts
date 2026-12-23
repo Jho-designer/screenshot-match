@@ -12,7 +12,7 @@ const table = () => (supabaseAdmin as unknown as SupabaseClient).from('page_cach
 export async function readPageWithCache(value: string, read: typeof readPublicPage = readPublicPage): Promise<Page> {
  const url = validatePublicUrl(value);
  // A versão no identificador descarta páginas salvas por leituras antigas.
- const key = `v2:${url}`;
+ const key = `v3:${url}`;
  try {
   const { data, error } = await table().select('page').eq('url', key).gte('fetched_at', new Date(Date.now() - TTL_MS).toISOString()).maybeSingle();
   if (error) console.warn('Page cache read failed', { code: error.code });

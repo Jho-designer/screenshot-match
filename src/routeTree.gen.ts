@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CampanhaRouteImport } from './routes/campanha'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as HistoricoRouteImport } from './routes/historico'
+import { Route as LancamentosRouteImport } from './routes/lancamentos'
 import { Route as LinksRouteImport } from './routes/links'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 
@@ -36,6 +37,11 @@ const HistoricoRoute = HistoricoRouteImport.update({
   path: '/historico',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LancamentosRoute = LancamentosRouteImport.update({
+  id: '/lancamentos',
+  path: '/lancamentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LinksRoute = LinksRouteImport.update({
   id: '/links',
   path: '/links',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/campanha': typeof CampanhaRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/historico': typeof HistoricoRoute
+  '/lancamentos': typeof LancamentosRoute
   '/links': typeof LinksRoute
   '/reset-password': typeof ResetPasswordRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/campanha': typeof CampanhaRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/historico': typeof HistoricoRoute
+  '/lancamentos': typeof LancamentosRoute
   '/links': typeof LinksRoute
   '/reset-password': typeof ResetPasswordRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/campanha': typeof CampanhaRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/historico': typeof HistoricoRoute
+  '/lancamentos': typeof LancamentosRoute
   '/links': typeof LinksRoute
   '/reset-password': typeof ResetPasswordRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/campanha'
     | '/configuracoes'
     | '/historico'
+    | '/lancamentos'
     | '/links'
     | '/reset-password'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/campanha'
     | '/configuracoes'
     | '/historico'
+    | '/lancamentos'
     | '/links'
     | '/reset-password'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/campanha'
     | '/configuracoes'
     | '/historico'
+    | '/lancamentos'
     | '/links'
     | '/reset-password'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   CampanhaRoute: typeof CampanhaRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
   HistoricoRoute: typeof HistoricoRoute
+  LancamentosRoute: typeof LancamentosRoute
   LinksRoute: typeof LinksRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HistoricoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lancamentos': {
+      id: '/lancamentos'
+      path: '/lancamentos'
+      fullPath: '/lancamentos'
+      preLoaderRoute: typeof LancamentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/links': {
       id: '/links'
       path: '/links'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   CampanhaRoute: CampanhaRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
   HistoricoRoute: HistoricoRoute,
+  LancamentosRoute: LancamentosRoute,
   LinksRoute: LinksRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
