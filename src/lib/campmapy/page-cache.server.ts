@@ -11,14 +11,16 @@ const table = () => (supabaseAdmin as unknown as SupabaseClient).from('page_cach
 /** Uma falha no cache nunca impede a análise. */
 export async function readPageWithCache(value: string, read: typeof readPublicPage = readPublicPage): Promise<Page> {
  const url = validatePublicUrl(value);
+ // A versão no identificador descarta páginas salvas por leituras antigas.
+ const key = `v2:${url}`;
  try {
-  const { data, error } = await table().select('page').eq('url', url).gte('fetched_at', new Date(Date.now() - TTL_MS).toISOString()).maybeSingle();
+  const { data, error } = await table().select('page').eq('url', key).gte('fetched_at', new Date(Date.now() - TTL_MS).toISOString()).maybeSingle();
   if (error) console.warn('Page cache read failed', { code: error.code });
   if (data?.page) return data.page as Page;
  } catch { console.warn('Page cache unavailable'); }
  const page = await read(url);
  try {
-  const { error } = await table().upsert({ url, page, fetched_at: new Date().toISOString() });
+  const { error } = await table().upsert({ url: key, page, fetched_at: new Date().toISOString() });
   if (error) console.warn('Page cache write failed', { code: error.code });
  } catch { console.warn('Page cache unavailable'); }
  return page;

@@ -34,7 +34,7 @@ async function readViaJina(url: string, request: typeof fetch) {
 const browserHeaders = {
  'User-Agent': readerHeaders['X-User-Agent'],
  Accept: 'text/html,application/xhtml+xml,text/plain;q=0.9',
- 'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8',
+ 'Accept-Language': '*',
 };
 const privateIp = /^(0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|198\.1[89]\.|(22[4-9]|2[3-5]\d)\.)|^(::|f[cd]|fe[89a-f]|ff|64:ff9b|2002:)/i;
 
