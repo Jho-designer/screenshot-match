@@ -22,6 +22,12 @@ describe('Gemini provider', () => {
    .mockResolvedValueOnce(new Response('{}', { status: 503 }))
    .mockResolvedValueOnce(new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '{"ok":true}' }] } }] })));
   expect(await generateWithGemini('k', 's', 'u', {}, request)).toEqual({ ok: true });
-  expect(String(request.mock.calls[1]?.[0])).toContain('gemini-3.5-flash-lite');
+  expect(String(request.mock.calls[1]?.[0])).toContain('gemini-3.8-flash');
+ });
+ it('tries the next model after a timeout', async () => {
+  const request = vi.fn<typeof fetch>()
+   .mockRejectedValueOnce(new DOMException('timeout', 'TimeoutError'))
+   .mockResolvedValueOnce(new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '{"ok":true}' }] } }] })));
+  expect(await generateWithGemini('k', 's', 'u', {}, request)).toEqual({ ok: true });
  });
 });
