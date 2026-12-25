@@ -1,10 +1,10 @@
 import { createServerFn } from '@tanstack/react-start';
-import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { requireAllowed } from './allowed';
 import { z } from 'zod';
 
 const launchSchema = z.object({ producer: z.string(), launch_date: z.string(), niche: z.string(), email: z.string(), site_url: z.string(), capture_url: z.string(), sales_url: z.string() });
 
-export const extractLaunch = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ url: z.string().max(2048) })).handler(async ({ data }) => {
+export const extractLaunch = createServerFn({ method: 'POST' }).middleware([requireAllowed]).inputValidator(z.object({ url: z.string().max(2048) })).handler(async ({ data }) => {
   const key = process.env['GEMINI_API_KEY'];
   if (!key) throw new Error('O preenchimento automático precisa da GEMINI_API_KEY.');
   const { readPageWithCache } = await import('./page-cache.server');
